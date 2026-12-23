@@ -1,0 +1,366 @@
+/* The look of the Android and iPhone apps. The colours are the Android colour resources, light
+   and dark; web/tests/wording.test.mjs compares them. Sizes are in rem so that the reader's own
+   text size setting scales everything. */
+
+:root {
+  color-scheme: light dark;
+  --background: #FFFFFF;
+  --on-background: #111111;
+  --secondary-text: #6B6B6B;
+  --control-background: #EFEFF1;
+  --divider: #E3E3E6;
+  --on-picture: #FFFFFF;
+  /* Black over a picture wherever words sit on it. At 0.55 white text keeps a contrast of at
+     least 4.5 to 1 against any picture, even a pure white one. */
+  --picture-shade-weakest: rgb(0 0 0 / 0.55);
+  --picture-shade-strongest: rgb(0 0 0 / 0.75);
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "New York", "Iowan Old Style", Charter, Georgia, "Noto Serif", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --on-background: #F5F5F5;
+    --secondary-text: #A0A0A5;
+    --control-background: #1C1C1E;
+    --divider: #2C2C2E;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--on-background);
+  font-family: var(--sans);
+  line-height: 1.35;
+}
+
+/* One upright column, as on a phone; on a wider screen it sits in the middle. */
+#app {
+  display: flex;
+  flex-direction: column;
+  max-width: 34rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #2F7DD1;
+  outline-offset: 2px;
+}
+
+h1:focus {
+  outline: none;
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- The bar at the top of each screen --- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  padding: 0.25rem 0.75rem;
+}
+
+.bar-title {
+  flex: 1;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.bar-button,
+.bar-space {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+}
+
+.bar-button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: none;
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon .solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+.screen-title {
+  padding: 0.25rem 1.25rem 0.75rem;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* --- Home: a card for each category --- */
+
+.cards {
+  display: grid;
+  gap: 1.125rem;
+  padding: 0.25rem 1.25rem 1.5rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 13.125rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--control-background);
+  color: var(--on-picture);
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The shade is part of the caption, so it is always as tall as the words it carries. */
+.card-fade {
+  position: relative;
+  height: 2rem;
+  background: linear-gradient(transparent, var(--picture-shade-weakest));
+}
+
+.card-caption {
+  position: relative;
+  padding: 0.25rem 1.125rem 1.125rem;
+  background: linear-gradient(var(--picture-shade-weakest), var(--picture-shade-strongest));
+}
+
+.card-name {
+  display: block;
+  font-size: 1.375rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.card-count {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* --- A category's topics --- */
+
+.topic-picture {
+  position: relative;
+  height: 9.375rem;
+  margin: 0.5rem 1.25rem 0.75rem;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--control-background);
+}
+
+.topics {
+  padding: 0 1.25rem 1.5rem;
+}
+
+.topic {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.375rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.topic-name {
+  flex: 1;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.topic-count {
+  flex: none;
+  color: var(--secondary-text);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.topic .icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--secondary-text);
+}
+
+/* --- The reader --- */
+
+.passage {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  touch-action: pan-y;
+}
+
+.passage-source {
+  font-size: 1.375rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.passage-text {
+  margin-top: 0.875rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.controls {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: min(0.5rem, 8px);
+  padding: 0.75rem min(1.5rem, 24px);
+  background: var(--background);
+}
+
+/* The buttons grow with the reader's text size, up to a size that still leaves room for the
+   counter between them on the narrowest phone. The iPhone app caps them at the same 68. */
+.step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: min(3.25rem, 68px);
+  height: min(3.25rem, 68px);
+  border-radius: 50%;
+  background: var(--control-background);
+}
+
+.step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.counter {
+  padding: 0.625rem min(1rem, 16px);
+  border-radius: 999px;
+  background: var(--control-background);
+  /* Shrinks on a narrow screen at a very large text size, so it always fits on one line. */
+  font-size: min(0.9375rem, 5.5vw);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* --- About, and the message when the verses cannot be shown --- */
+
+.about {
+  width: min(30rem, calc(100% - 2rem));
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--background);
+  color: var(--on-background);
+}
+
+.about::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.about-body {
+  padding: 0 1.25rem 1.5rem;
+}
+
+.about-heading {
+  margin-top: 1.25rem;
+  color: var(--secondary-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.about-text {
+  margin-top: 0.375rem;
+  font-size: 1.0625rem;
+}
+
+.done {
+  flex: none;
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0 0.5rem;
+  background: none;
+  font-weight: 600;
+}
+
+.message {
+  margin: auto;
+  padding: 2rem 1.5rem;
+  font-size: 1.0625rem;
+  text-align: center;
+}
