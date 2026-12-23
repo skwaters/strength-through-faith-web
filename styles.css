@@ -142,11 +142,6 @@ h1:focus {
   stroke-linejoin: round;
 }
 
-.icon .solid {
-  fill: currentColor;
-  stroke: none;
-}
-
 .screen-title {
   padding: 0.25rem 1.25rem 0.75rem;
   font-size: 2rem;
@@ -155,20 +150,42 @@ h1:focus {
   overflow-wrap: anywhere;
 }
 
-/* --- Home: a card for each category --- */
+/* --- Home: the app's name, then a card for each category --- */
 
+/* A little smaller than other screens' titles, so the name fits one line on most phones; where
+   it still wraps, the two lines are kept near the same length. */
+.home-title {
+  padding-top: 1.25rem;
+  font-size: 1.75rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* The page is at least as tall as the window. The list starts at the least height its cards can
+   have and grows into what the name leaves of the window, each card equally, to at most
+   13.125rem. When even the least heights do not fit, the page scrolls. */
 .cards {
-  display: grid;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   gap: 1.125rem;
   padding: 0.25rem 1.25rem 1.5rem;
 }
 
+.cards li {
+  display: flex;
+  flex: 1 1 auto;
+  max-height: 13.125rem;
+}
+
+/* A card is never shorter than 7.5rem, or than its own words at a large text size. */
 .card {
   position: relative;
   display: flex;
+  flex: 1;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 13.125rem;
+  min-height: 7.5rem;
   overflow: hidden;
   border-radius: 1.5rem;
   background: var(--control-background);
@@ -316,47 +333,7 @@ h1:focus {
   white-space: nowrap;
 }
 
-/* --- About, and the message when the verses cannot be shown --- */
-
-.about {
-  width: min(30rem, calc(100% - 2rem));
-  padding: 0;
-  border: 0;
-  border-radius: 1.25rem;
-  background: var(--background);
-  color: var(--on-background);
-}
-
-.about::backdrop {
-  background: rgb(0 0 0 / 0.45);
-}
-
-.about-body {
-  padding: 0 1.25rem 1.5rem;
-}
-
-.about-heading {
-  margin-top: 1.25rem;
-  color: var(--secondary-text);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.about-text {
-  margin-top: 0.375rem;
-  font-size: 1.0625rem;
-}
-
-.done {
-  flex: none;
-  min-width: 3rem;
-  min-height: 3rem;
-  padding: 0 0.5rem;
-  background: none;
-  font-weight: 600;
-}
+/* --- The message when the verses cannot be shown --- */
 
 .message {
   margin: auto;

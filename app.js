@@ -1,4 +1,4 @@
-// Draws the three screens and the About sheet. Everything from the verses file is put on the
+// Draws the three screens. Everything from the verses file is put on the
 // page as text (textContent), never as markup, so nothing in the file can run or change the page.
 
 import {
@@ -21,11 +21,6 @@ const ICONS = {
   back: [["path", { d: "M20 12H5m6-6-6 6 6 6" }]],
   left: [["path", { d: "M15 5l-7 7 7 7" }]],
   right: [["path", { d: "M9 5l7 7-7 7" }]],
-  info: [
-    ["circle", { cx: 12, cy: 12, r: 10, class: "solid" }],
-    ["path", { d: "M12 11v6", stroke: "var(--background)" }],
-    ["circle", { cx: 12, cy: 7.4, r: 1.3, fill: "var(--background)", stroke: "none" }],
-  ],
 };
 
 const app = document.getElementById("app");
@@ -91,12 +86,8 @@ function title(text, className) {
 // --- Screens -----------------------------------------------------------------
 
 function homeScreen() {
-  const about = el("button", { className: "bar-button", type: "button" }, [icon("info")]);
-  about.setAttribute("aria-label", WORDING.about);
-  about.addEventListener("click", showAbout);
   return [
-    el("div", { className: "bar" }, [el("span", { className: "bar-space" }), about]),
-    title(WORDING.appName, "screen-title"),
+    title(WORDING.appName, "screen-title home-title"),
     el("ul", { className: "cards" }, categories.map(card)),
   ];
 }
@@ -238,7 +229,7 @@ function swipe(event, route) {
 
 function stepWithArrowKeys(event) {
   const route = currentRoute();
-  if (route.screen !== "reader" || document.querySelector("dialog[open]")) {
+  if (route.screen !== "reader") {
     return;
   }
   if (event.key === "ArrowRight") {
@@ -246,30 +237,6 @@ function stepWithArrowKeys(event) {
   } else if (event.key === "ArrowLeft") {
     step(route, -1, "previous");
   }
-}
-
-// --- About -------------------------------------------------------------------
-
-function showAbout() {
-  const sheet = el("dialog", { className: "about", "aria-label": WORDING.about });
-  const done = el("button", { className: "done", type: "button", text: WORDING.done });
-  done.addEventListener("click", () => sheet.close());
-  sheet.addEventListener("close", () => sheet.remove());
-  sheet.append(
-    el("div", { className: "bar" }, [
-      el("span", { className: "bar-space" }),
-      el("span", { className: "bar-title", text: WORDING.appName }),
-      done,
-    ]),
-    el("div", { className: "about-body" }, [
-      el("h2", { className: "about-heading", text: WORDING.about }),
-      el("p", { className: "about-text", text: WORDING.aboutBody }),
-      el("h2", { className: "about-heading", text: WORDING.scripture }),
-      el("p", { className: "about-text", text: WORDING.scriptureBody }),
-    ]),
-  );
-  document.body.append(sheet);
-  sheet.showModal();
 }
 
 // --- Start -------------------------------------------------------------------

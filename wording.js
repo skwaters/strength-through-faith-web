@@ -3,12 +3,6 @@
 
 export const WORDING = Object.freeze({
   appName: "Strength Through Faith",
-  about: "About",
-  aboutBody: "Bible verses for encouragement and reflection.",
-  scripture: "Scripture",
-  scriptureBody:
-    "Scripture quotations are from the Berean Standard Bible, which is in the public domain.",
-  done: "Done",
   // The apps say "Please reinstall the app", which means nothing in a browser.
   loadError: "The verses could not be loaded. Please reload the page.",
   back: "Back",
