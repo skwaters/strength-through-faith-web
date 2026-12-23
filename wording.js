@@ -8,7 +8,14 @@ export const WORDING = Object.freeze({
   back: "Back",
   previous: "Previous",
   next: "Next",
+  share: "Share",
+  translation: "Berean Standard Bible",
 });
+
+/** A passage as plain text for another app: its words, a blank line, then where they are from. */
+export function sharedPassage(passage) {
+  return `${passage.text}\n\n${passage.source} (${WORDING.translation})`;
+}
 
 export function topicCount(count) {
   return count === 1 ? `${count} topic` : `${count} topics`;

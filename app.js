@@ -9,7 +9,7 @@ import {
   topicsOf,
 } from "./content.js";
 import { formatRoute, parseRoute, readingFor, stepped } from "./route.js";
-import { WORDING, counter, passageCount, topicCount } from "./wording.js";
+import { WORDING, counter, passageCount, sharedPassage, topicCount } from "./wording.js";
 
 const CONTENT_FILE = "verses.json";
 const SVG = "http://www.w3.org/2000/svg";
@@ -21,6 +21,7 @@ const ICONS = {
   back: [["path", { d: "M20 12H5m6-6-6 6 6 6" }]],
   left: [["path", { d: "M15 5l-7 7 7 7" }]],
   right: [["path", { d: "M9 5l7 7-7 7" }]],
+  share: [["path", { d: "M12 15V4m-4 4 4-4 4 4M5 12v7h14v-7" }]],
 };
 
 const app = document.getElementById("app");
@@ -130,6 +131,25 @@ function topicRow(topic, href) {
   return el("li", {}, [link]);
 }
 
+/**
+ * Hands the passage to the browser's own share sheet. A browser without one gets an empty space
+ * of the same size in its place, which keeps the title in the middle.
+ */
+function shareButton(passage) {
+  if (typeof navigator.share !== "function") {
+    return el("span", { className: "bar-space" });
+  }
+  const button = el("button",
+    { className: "bar-button", type: "button", "aria-label": WORDING.share }, [icon("share")]);
+  button.addEventListener("click", () => share(passage));
+  return button;
+}
+
+/** Closing the sheet without choosing anything is reported as a failure, and is not one. */
+function share(passage) {
+  navigator.share({ text: sharedPassage(passage) }).catch(() => {});
+}
+
 function readerScreen(route) {
   const reading = readingFor(route, categories);
   const passage = reading.passages[route.passage - 1];
@@ -144,7 +164,7 @@ function readerScreen(route) {
     el("div", { className: "bar" }, [
       backLink(up),
       title(reading.title, "bar-title"),
-      el("span", { className: "bar-space" }),
+      shareButton(passage),
     ]),
     page,
     controls(route, reading.passages.length),
